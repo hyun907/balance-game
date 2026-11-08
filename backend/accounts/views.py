@@ -1,3 +1,4 @@
+from .serializers import SignupSerializer
 from django.contrib.auth import authenticate, login
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
@@ -33,4 +34,17 @@ class LoginView(APIView):
         login(request, user)
 
         return Response({"id": user.id, "username": user.username})
-    
+
+@method_decorator(csrf_protect, name="dispatch")
+class SignupView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        serializer = SignupSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+
+        login(request, user)
+
+        return Response(serializer.data, status=201)

@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 staticfiles/
 .DS_Store
+cookies.txt
